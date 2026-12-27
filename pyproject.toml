@@ -17,13 +17,13 @@ structlog = "^24.4.0"
 uvicorn = ">=0.30.0"
 
 [tool.poetry.group.dev.dependencies]
-black = "^24.8.0"
+black = "^26.10.1"
 flake8 = "^7.1.1"
 flake8-pyproject = "^1.2.3"
 httpx = ">=0.27"
 isort = "^5.13.2"
 mypy = "^1.11.2"
-pytest = "^7.4"
+pytest = "^9.0.3"
 
 [tool.commitizen]
 name = "cz_conventional_commits"
