@@ -104,6 +104,9 @@ def test_put_reads_form_body(device_class, endpoint, form, expected):
         (Switch, "setswitch", {"Id": "1", "STATE": "True"}),
         (Switch, "cancelasync", {"id": "1"}),
         (Focuser, "move", {}),
+        (Focuser, "connected", {"connected": "True"}),
+        (Focuser, "action", {"action": "a", "Parameters": "b"}),
+        (Focuser, "commandblind", {"command": "a", "Raw": "True"}),
     ],
 )
 def test_put_rejects_missing_or_wrong_case_names(device_class, endpoint, form):
