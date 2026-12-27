@@ -2,11 +2,10 @@
 
 from typing import List
 
-import pytest
 from fastapi.testclient import TestClient
 
-from python_alpaca_server.app import AlpacaServer
 from python_alpaca_server.api.management import Description
+from python_alpaca_server.app import AlpacaServer
 from python_alpaca_server.device import StateValue
 from python_alpaca_server.devices.switch import Switch
 from python_alpaca_server.request import (
@@ -137,15 +136,6 @@ class MockSwitch(Switch):
 
 class TestSwitchStepProperty:
     """Tests for the switchstep property on Switch devices."""
-
-    def test_switchstep_route_registered(self):
-        """The switchstep route is registered when a Switch device is present."""
-        server = AlpacaServer(_server_description(), [MockSwitch()])
-        app = server.create_app(5555)
-
-        routes = [route.path for route in app.routes]
-
-        assert "/api/v1/switch/{device_number}/switchstep" in routes
 
     def test_switchstep_endpoint_returns_value(self):
         """The switchstep endpoint returns the correct step value."""

@@ -2,11 +2,10 @@
 
 from typing import List
 
-import pytest
 from fastapi.testclient import TestClient
 
-from python_alpaca_server.app import AlpacaServer
 from python_alpaca_server.api.management import Description
+from python_alpaca_server.app import AlpacaServer
 from python_alpaca_server.device import StateValue
 from python_alpaca_server.devices.safetymonitor import SafetyMonitor
 from python_alpaca_server.request import CommonRequest
@@ -88,46 +87,6 @@ class MockSafetyMonitor(SafetyMonitor):
             StateValue(Name="IsSafe", Value=True),
             StateValue(Name="TimeStamp", Value="2024-01-01T00:00:00Z"),
         ]
-
-
-class TestPlatform7Routes:
-    """Tests for Platform 7 route registration."""
-
-    def test_connect_route_registered(self):
-        """PUT connect route is registered for all device types."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = [route.path for route in app.routes]
-
-        assert "/api/v1/{device_type}/{device_number}/connect" in routes
-
-    def test_disconnect_route_registered(self):
-        """PUT disconnect route is registered for all device types."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = [route.path for route in app.routes]
-
-        assert "/api/v1/{device_type}/{device_number}/disconnect" in routes
-
-    def test_connecting_route_registered(self):
-        """GET connecting route is registered for all device types."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = [route.path for route in app.routes]
-
-        assert "/api/v1/{device_type}/{device_number}/connecting" in routes
-
-    def test_devicestate_route_registered(self):
-        """GET devicestate route is registered for all device types."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = [route.path for route in app.routes]
-
-        assert "/api/v1/{device_type}/{device_number}/devicestate" in routes
 
 
 class TestConnectEndpoint:
