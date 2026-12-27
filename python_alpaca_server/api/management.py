@@ -34,12 +34,12 @@ def create_router(
     router = APIRouter()
 
     async def get_api_versions(
-        req: Annotated[CommonRequest, Query()]
+        req: Annotated[CommonRequest, Query()],
     ) -> Response[List[int]]:
         return Response[List[int]].from_request(req, [1])
 
     async def get_description(
-        req: Annotated[CommonRequest, Query()]
+        req: Annotated[CommonRequest, Query()],
     ) -> Response[Description]:
         return Response[Description].from_request(
             req,
@@ -47,7 +47,7 @@ def create_router(
         )
 
     async def get_configureddevices(
-        req: Annotated[CommonRequest, Query()]
+        req: Annotated[CommonRequest, Query()],
     ) -> Response[List[ConfiguredDevice]]:
         return Response[List[ConfiguredDevice]].from_request(
             req,
