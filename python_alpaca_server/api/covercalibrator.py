@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.covercalibrator import CalibratorState, CoverCalibrator, CoverState
@@ -87,7 +87,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_calibratoroff(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: CoverCalibrator = Depends(
             device_finder(devices, UrlDeviceType.CoverCalibrator)
         ),
@@ -98,7 +98,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_calibratoron(
-        req: Annotated[PutBrightnessRequest, Query()],
+        req: Annotated[PutBrightnessRequest, Form()],
         device: CoverCalibrator = Depends(
             device_finder(devices, UrlDeviceType.CoverCalibrator)
         ),
@@ -109,7 +109,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_closecover(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: CoverCalibrator = Depends(
             device_finder(devices, UrlDeviceType.CoverCalibrator)
         ),
@@ -120,7 +120,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_haltcover(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: CoverCalibrator = Depends(
             device_finder(devices, UrlDeviceType.CoverCalibrator)
         ),
@@ -131,7 +131,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_opencover(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: CoverCalibrator = Depends(
             device_finder(devices, UrlDeviceType.CoverCalibrator)
         ),

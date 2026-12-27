@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.observingconditions import ObservingConditions
@@ -32,7 +32,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_averageperiod(
-        req: Annotated[PutAveragePeriodRequest, Query()],
+        req: Annotated[PutAveragePeriodRequest, Form()],
         device: ObservingConditions = Depends(
             device_finder(devices, UrlDeviceType.ObservingConditions)
         ),
@@ -186,7 +186,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_refresh(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: ObservingConditions = Depends(
             device_finder(devices, UrlDeviceType.ObservingConditions)
         ),

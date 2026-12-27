@@ -1,3 +1,9 @@
+## 2.0.2 (2026-12-27)
+
+### Fix
+
+- read PUT parameters from the form body (#27)
+
 ## 2.0.1 (2026-12-26)
 
 ### Fix

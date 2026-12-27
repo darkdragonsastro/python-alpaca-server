@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.rotator import Rotator
@@ -66,7 +66,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_reverse(
-        req: Annotated[PutReverseRequest, Query()],
+        req: Annotated[PutReverseRequest, Form()],
         device: Rotator = Depends(device_finder(devices, UrlDeviceType.Rotator)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -93,7 +93,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_halt(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Rotator = Depends(device_finder(devices, UrlDeviceType.Rotator)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -102,7 +102,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_move(
-        req: Annotated[PutPositionFloatRequest, Query()],
+        req: Annotated[PutPositionFloatRequest, Form()],
         device: Rotator = Depends(device_finder(devices, UrlDeviceType.Rotator)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -111,7 +111,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_moveabsolute(
-        req: Annotated[PutPositionFloatRequest, Query()],
+        req: Annotated[PutPositionFloatRequest, Form()],
         device: Rotator = Depends(device_finder(devices, UrlDeviceType.Rotator)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -120,7 +120,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_movemechanical(
-        req: Annotated[PutPositionFloatRequest, Query()],
+        req: Annotated[PutPositionFloatRequest, Form()],
         device: Rotator = Depends(device_finder(devices, UrlDeviceType.Rotator)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -129,7 +129,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_sync(
-        req: Annotated[PutPositionFloatRequest, Query()],
+        req: Annotated[PutPositionFloatRequest, Form()],
         device: Rotator = Depends(device_finder(devices, UrlDeviceType.Rotator)),
     ) -> Response[None]:
         return Response[None].from_request(
