@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.focuser import Focuser
@@ -84,7 +84,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_tempcomp(
-        req: Annotated[PutTempCompRequest, Query()],
+        req: Annotated[PutTempCompRequest, Form()],
         device: Focuser = Depends(device_finder(devices, UrlDeviceType.Focuser)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -111,7 +111,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_halt(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Focuser = Depends(device_finder(devices, UrlDeviceType.Focuser)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -120,7 +120,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_move(
-        req: Annotated[PutPositionRequest, Query()],
+        req: Annotated[PutPositionRequest, Form()],
         device: Focuser = Depends(device_finder(devices, UrlDeviceType.Focuser)),
     ) -> Response[None]:
         return Response[None].from_request(

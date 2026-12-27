@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.dome import Dome, ShutterState
@@ -152,7 +152,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_slaved(
-        req: Annotated[PutSlavedRequest, Query()],
+        req: Annotated[PutSlavedRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -170,7 +170,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_abortslew(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -179,7 +179,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_closeshutter(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -188,7 +188,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_findhome(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -197,7 +197,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_openshutter(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -206,7 +206,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_park(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -215,7 +215,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_setpark(
-        req: Annotated[CommonRequest, Query()],
+        req: Annotated[CommonRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -224,7 +224,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_slewtoaltitude(
-        req: Annotated[PutAltitudeRequest, Query()],
+        req: Annotated[PutAltitudeRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -233,7 +233,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_slewtoazimuth(
-        req: Annotated[PutAzimuthRequest, Query()],
+        req: Annotated[PutAzimuthRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -242,7 +242,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_synctoazimuth(
-        req: Annotated[PutAzimuthRequest, Query()],
+        req: Annotated[PutAzimuthRequest, Form()],
         device: Dome = Depends(device_finder(devices, UrlDeviceType.Dome)),
     ) -> Response[None]:
         return Response[None].from_request(

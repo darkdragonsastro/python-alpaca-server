@@ -151,9 +151,9 @@ class PutPositionFloatRequest(CommonRequest):
 
 
 class PutTempCompRequest(CommonRequest):
-    TempComp: int
+    TempComp: bool
 
-    _check_tempcomp = field_validator("TempComp", mode="before")(_strict_int_validator)
+    _check_tempcomp = field_validator("TempComp", mode="before")(_strict_bool_validator)
 
 
 class PutAveragePeriodRequest(CommonRequest):

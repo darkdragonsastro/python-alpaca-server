@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.switch import Switch
@@ -108,7 +108,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_setswitch(
-        req: Annotated[PutIdStateRequest, Query()],
+        req: Annotated[PutIdStateRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -117,7 +117,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_setswitchname(
-        req: Annotated[PutIdNameRequest, Query()],
+        req: Annotated[PutIdNameRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -126,7 +126,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_setswitchvalue(
-        req: Annotated[PutIdValueRequest, Query()],
+        req: Annotated[PutIdValueRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -153,7 +153,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_cancelasync(
-        req: Annotated[IdRequest, Query()],
+        req: Annotated[IdRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -162,7 +162,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_setasync(
-        req: Annotated[PutIdStateRequest, Query()],
+        req: Annotated[PutIdStateRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(
@@ -171,7 +171,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_setasyncvalue(
-        req: Annotated[PutIdValueRequest, Query()],
+        req: Annotated[PutIdValueRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(

@@ -7,7 +7,7 @@ else:
     from typing_extensions import Annotated
 
 import structlog
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Form, Query
 
 from ..device import Device, UrlDeviceType, device_finder
 from ..devices.filterwheel import FilterWheel
@@ -54,7 +54,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_position(
-        req: Annotated[PutPositionRequest, Query()],
+        req: Annotated[PutPositionRequest, Form()],
         device: FilterWheel = Depends(
             device_finder(devices, UrlDeviceType.FilterWheel)
         ),
