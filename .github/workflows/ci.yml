@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # ubuntu-latest (26.04) has no Python 3.8 or 3.9.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install poetry==1.8.5
+      # Poetry runs packaging with the tested Python, and newer versions need Python 3.10.
+      - run: pipx inject --force poetry packaging==24.2
+      - uses: actions/setup-python@v7
+        id: python
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: poetry env use "${{ steps.python.outputs.python-path }}"
+      - run: make install
+      - run: poetry run python --version
+      - run: make lint
+      - run: make typecheck
+      - run: make test
