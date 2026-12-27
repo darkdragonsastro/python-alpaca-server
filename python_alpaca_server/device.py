@@ -1,12 +1,6 @@
-import sys
 from abc import ABC, abstractmethod
 from enum import Enum
-from typing import Any, List, Optional
-
-if sys.version_info >= (3, 9):
-    from typing import Annotated
-else:
-    from typing_extensions import Annotated
+from typing import Annotated, Any, List, Optional
 
 import structlog
 from fastapi import HTTPException, Path
