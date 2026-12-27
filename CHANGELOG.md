@@ -1,3 +1,9 @@
+## 2.0.1 (2026-12-26)
+
+### Fix
+
+- remove unused watchfiles constraint so Python 3.14 can install (#23)
+
 ## 2.0.0 (2026-01-09)
 
 ### BREAKING CHANGE
