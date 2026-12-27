@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pipx install poetry==1.8.5
+      # Poetry runs packaging with the tested Python, and newer versions need Python 3.10.
+      - run: pipx inject poetry packaging==24.2
       - uses: actions/setup-python@v7
         id: python
         with:
