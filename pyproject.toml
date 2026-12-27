@@ -14,7 +14,6 @@ fastapi-utils = "^0.7.0"
 python = ">=3.8.1,<4"
 python-multipart = "^0.0.9"
 structlog = "^24.4.0"
-watchfiles = "^0.24.0"
 
 [tool.poetry.group.dev.dependencies]
 black = "^24.8.0"
