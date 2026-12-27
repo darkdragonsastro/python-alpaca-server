@@ -9,7 +9,8 @@ else:
 from fastapi import APIRouter, Query
 from pydantic import BaseModel
 
-from ..device import Device, DeviceType
+# pyflakes on Python 3.14 misses that ConfiguredDevice uses DeviceType.
+from ..device import Device, DeviceType  # noqa: F401
 from ..response import CommonRequest, Response, common_endpoint_parameters
 
 

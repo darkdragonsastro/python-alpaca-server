@@ -90,26 +90,8 @@ class CommonRequest(BaseModel):
     )
 
 
-class ActionRequest(CommonRequest):
-    Action: str
-    Parameters: str
-
-
-class CommandRequest(CommonRequest):
-    Command: str
-    Raw: str
-
-
-class PutConnectedRequest(CommonRequest):
-    Connected: bool
-
-    _check_connected = field_validator("Connected", mode="before")(
-        _strict_bool_validator
-    )
-
-
 class DevicePutRequest(CommonRequest):
-    """Base for device PUT requests, whose parameter names are case sensitive."""
+    """Base for PUT requests, whose parameter names are case sensitive."""
 
     @model_validator(mode="before")
     @classmethod
@@ -121,6 +103,24 @@ class DevicePutRequest(CommonRequest):
                 )
 
         return values
+
+
+class ActionRequest(DevicePutRequest):
+    Action: str
+    Parameters: str
+
+
+class CommandRequest(DevicePutRequest):
+    Command: str
+    Raw: str
+
+
+class PutConnectedRequest(DevicePutRequest):
+    Connected: bool
+
+    _check_connected = field_validator("Connected", mode="before")(
+        _strict_bool_validator
+    )
 
 
 class PutBrightnessRequest(DevicePutRequest):
