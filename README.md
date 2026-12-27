@@ -109,6 +109,16 @@ if __name__ == "__main__":
 python app.py
 ```
 
+## Simulator
+
+[`examples/simulator.py`](examples/simulator.py) has a simulated device for every
+device type the server supports. Use it to try a client, or as a starting point for
+your own device:
+
+```bash
+python examples/simulator.py
+```
+
 ## ASCOM Alpaca Reference
 
 - [ASCOM Master Interface Documentation](https://ascom-standards.org/newdocs/) - Official API specifications for all device types
