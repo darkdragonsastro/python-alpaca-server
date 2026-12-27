@@ -1,3 +1,14 @@
+## 3.0.0 (2026-12-27)
+
+### BREAKING CHANGE
+
+- Python 3.8 and 3.9 are no longer supported. The fastapi[standard] extras, such as uvloop and the fastapi command, are no longer installed.
+- connected, action and the command endpoints return 400 when a parameter name is missing or in the wrong case.
+
+### Fix
+
+- upgrade fastapi, starlette and python-multipart to patched versions (#26)
+
 ## 2.0.2 (2026-12-27)
 
 ### Fix
