@@ -1,22 +1,15 @@
-"""Tests for conditional router registration in AlpacaServer."""
+"""Tests for AlpacaServer."""
 
 from typing import List
 
-import pytest
 from fastapi.testclient import TestClient
 
-from python_alpaca_server.app import AlpacaServer
 from python_alpaca_server.api.management import Description
-from python_alpaca_server.device import DeviceType, StateValue
-from python_alpaca_server.devices.safetymonitor import SafetyMonitor
-from python_alpaca_server.devices.observingconditions import ObservingConditions
+from python_alpaca_server.app import AlpacaServer
+from python_alpaca_server.device import StateValue
 from python_alpaca_server.devices.focuser import Focuser
-from python_alpaca_server.devices.dome import Dome
-from python_alpaca_server.devices.filterwheel import FilterWheel
-from python_alpaca_server.devices.rotator import Rotator
-from python_alpaca_server.devices.covercalibrator import CoverCalibrator
-from python_alpaca_server.devices.switch import Switch
-from python_alpaca_server.request import CommonRequest
+from python_alpaca_server.devices.observingconditions import ObservingConditions
+from python_alpaca_server.devices.safetymonitor import SafetyMonitor
 
 
 def _server_description() -> Description:
@@ -290,109 +283,22 @@ class MockFocuser(Focuser):
         return [StateValue(Name="Position", Value=25000)]
 
 
-def _get_route_paths(app) -> List[str]:
-    """Extract all route paths from a FastAPI app."""
-    return [route.path for route in app.routes]
+def test_devices_are_numbered_separately_for_each_type():
+    """configureddevices restarts device numbers at 0 for each device type."""
+    server = AlpacaServer(
+        _server_description(),
+        [MockSafetyMonitor(), MockFocuser(), MockSafetyMonitor()],
+    )
+    client = TestClient(server.create_app(5555))
 
+    response = client.get("/management/v1/configureddevices")
 
-class TestConditionalRouterRegistration:
-    """Tests for conditional router registration based on device types present."""
-
-    def test_safetymonitor_routes_registered_when_device_present(self):
-        """SafetyMonitor routes are registered when a SafetyMonitor device is present."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        assert "/api/v1/safetymonitor/{device_number}/issafe" in routes
-
-    def test_safetymonitor_routes_not_registered_when_device_absent(self):
-        """SafetyMonitor routes are NOT registered when no SafetyMonitor device is present."""
-        server = AlpacaServer(_server_description(), [MockObservingConditions()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        assert "/api/v1/safetymonitor/{device_number}/issafe" not in routes
-
-    def test_observingconditions_routes_registered_when_device_present(self):
-        """ObservingConditions routes are registered when an ObservingConditions device is present."""
-        server = AlpacaServer(_server_description(), [MockObservingConditions()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        # Check for a few key ObservingConditions routes
-        assert "/api/v1/observingconditions/{device_number}/temperature" in routes
-        assert "/api/v1/observingconditions/{device_number}/humidity" in routes
-        assert "/api/v1/observingconditions/{device_number}/pressure" in routes
-
-    def test_observingconditions_routes_not_registered_when_device_absent(self):
-        """ObservingConditions routes are NOT registered when no ObservingConditions device is present."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        assert "/api/v1/observingconditions/{device_number}/temperature" not in routes
-        assert "/api/v1/observingconditions/{device_number}/humidity" not in routes
-
-    def test_focuser_routes_registered_when_device_present(self):
-        """Focuser routes are registered when a Focuser device is present."""
-        server = AlpacaServer(_server_description(), [MockFocuser()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        assert "/api/v1/focuser/{device_number}/position" in routes
-        assert "/api/v1/focuser/{device_number}/ismoving" in routes
-
-    def test_focuser_routes_not_registered_when_device_absent(self):
-        """Focuser routes are NOT registered when no Focuser device is present."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        assert "/api/v1/focuser/{device_number}/position" not in routes
-        assert "/api/v1/focuser/{device_number}/ismoving" not in routes
-
-    def test_multiple_device_types_all_routes_registered(self):
-        """Routes for multiple device types are all registered when devices are present."""
-        server = AlpacaServer(
-            _server_description(),
-            [MockSafetyMonitor(), MockObservingConditions(), MockFocuser()],
-        )
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        # All three device types should have their routes
-        assert "/api/v1/safetymonitor/{device_number}/issafe" in routes
-        assert "/api/v1/observingconditions/{device_number}/temperature" in routes
-        assert "/api/v1/focuser/{device_number}/position" in routes
-
-    def test_common_routes_always_registered(self):
-        """Common routes (like connected) are always registered regardless of device types."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        # Common route that works for any device type
-        assert "/api/v1/{device_type}/{device_number}/connected" in routes
-
-    def test_management_routes_always_registered(self):
-        """Management routes are always registered."""
-        server = AlpacaServer(_server_description(), [MockSafetyMonitor()])
-        app = server.create_app(5555)
-
-        routes = _get_route_paths(app)
-
-        assert "/management/apiversions" in routes
-        assert "/management/v1/description" in routes
-        assert "/management/v1/configureddevices" in routes
+    assert response.status_code == 200
+    assert [(d["DeviceType"], d["DeviceNumber"]) for d in response.json()["Value"]] == [
+        ("SafetyMonitor", 0),
+        ("Focuser", 0),
+        ("SafetyMonitor", 1),
+    ]
 
 
 class TestRouterRegistrationWithTestClient:
