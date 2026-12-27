@@ -108,7 +108,22 @@ class PutConnectedRequest(CommonRequest):
     )
 
 
-class PutBrightnessRequest(CommonRequest):
+class DevicePutRequest(CommonRequest):
+    """Base for device PUT requests, whose parameter names are case sensitive."""
+
+    @model_validator(mode="before")
+    @classmethod
+    def require_exact_names(cls, values: dict):
+        for field in cls.model_fields:
+            if field not in CommonRequest.model_fields and field not in values:
+                raise HTTPException(
+                    status_code=400, detail=f"missing parameter {field}"
+                )
+
+        return values
+
+
+class PutBrightnessRequest(DevicePutRequest):
     Brightness: int
 
     _check_brightness = field_validator("Brightness", mode="before")(
@@ -116,13 +131,13 @@ class PutBrightnessRequest(CommonRequest):
     )
 
 
-class PutSlavedRequest(CommonRequest):
+class PutSlavedRequest(DevicePutRequest):
     Slaved: bool
 
     _check_slaved = field_validator("Slaved", mode="before")(_strict_bool_validator)
 
 
-class PutAltitudeRequest(CommonRequest):
+class PutAltitudeRequest(DevicePutRequest):
     Altitude: float
 
     _check_altitude = field_validator("Altitude", mode="before")(
@@ -130,19 +145,19 @@ class PutAltitudeRequest(CommonRequest):
     )
 
 
-class PutAzimuthRequest(CommonRequest):
+class PutAzimuthRequest(DevicePutRequest):
     Azimuth: float
 
     _check_azimuth = field_validator("Azimuth", mode="before")(_strict_float_validator)
 
 
-class PutPositionRequest(CommonRequest):
+class PutPositionRequest(DevicePutRequest):
     Position: int
 
     _check_position = field_validator("Position", mode="before")(_strict_int_validator)
 
 
-class PutPositionFloatRequest(CommonRequest):
+class PutPositionFloatRequest(DevicePutRequest):
     Position: float
 
     _check_position = field_validator("Position", mode="before")(
@@ -150,13 +165,13 @@ class PutPositionFloatRequest(CommonRequest):
     )
 
 
-class PutTempCompRequest(CommonRequest):
+class PutTempCompRequest(DevicePutRequest):
     TempComp: bool
 
     _check_tempcomp = field_validator("TempComp", mode="before")(_strict_bool_validator)
 
 
-class PutAveragePeriodRequest(CommonRequest):
+class PutAveragePeriodRequest(DevicePutRequest):
     AveragePeriod: float
 
     _check_average_period = field_validator("AveragePeriod", mode="before")(
@@ -168,7 +183,7 @@ class SensorNameRequest(CommonRequest):
     SensorName: str
 
 
-class PutReverseRequest(CommonRequest):
+class PutReverseRequest(DevicePutRequest):
     Reverse: bool
 
     _check_reverse = field_validator("Reverse", mode="before")(_strict_bool_validator)
@@ -180,7 +195,11 @@ class IdRequest(CommonRequest):
     _check_id = field_validator("Id", mode="before")(_strict_int_validator)
 
 
-class PutIdValueRequest(CommonRequest):
+class PutIdRequest(DevicePutRequest, IdRequest):
+    pass
+
+
+class PutIdValueRequest(DevicePutRequest):
     Id: int
     Value: float
 
@@ -188,14 +207,14 @@ class PutIdValueRequest(CommonRequest):
     _check_value = field_validator("Value", mode="before")(_strict_float_validator)
 
 
-class PutIdNameRequest(CommonRequest):
+class PutIdNameRequest(DevicePutRequest):
     Id: int
     Name: str
 
     _check_id = field_validator("Id", mode="before")(_strict_int_validator)
 
 
-class PutIdStateRequest(CommonRequest):
+class PutIdStateRequest(DevicePutRequest):
     Id: int
     State: bool
 

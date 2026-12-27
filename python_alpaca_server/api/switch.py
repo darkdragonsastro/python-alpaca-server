@@ -15,6 +15,7 @@ from ..request import (
     CommonRequest,
     IdRequest,
     PutIdNameRequest,
+    PutIdRequest,
     PutIdStateRequest,
     PutIdValueRequest,
 )
@@ -153,7 +154,7 @@ def create_router(devices: List[Device]):
         )
 
     async def put_cancelasync(
-        req: Annotated[IdRequest, Form()],
+        req: Annotated[PutIdRequest, Form()],
         device: Switch = Depends(device_finder(devices, UrlDeviceType.Switch)),
     ) -> Response[None]:
         return Response[None].from_request(
