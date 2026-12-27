@@ -21,7 +21,16 @@ flake8 = "^7.1.1"
 flake8-pyproject = "^1.2.3"
 isort = "^5.13.2"
 mypy = "^1.11.2"
+# pydantic and watchfiles are split only so poetry.lock installs on both Python 3.8 and 3.14.
+pydantic = [
+    {version = "^2.10", python = "<3.9"},
+    {version = "^2.12", python = ">=3.9"},
+]
 pytest = "^7.4"
+watchfiles = [
+    {version = "^0.24.0", python = "<3.9"},
+    {version = "^1.1", python = ">=3.9"},
+]
 
 [tool.commitizen]
 name = "cz_conventional_commits"
